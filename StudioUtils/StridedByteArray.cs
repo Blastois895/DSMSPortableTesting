@@ -163,8 +163,8 @@ public class StridedByteArray
         if (dstArray._freeEntries.Contains(dstindex) || _freeEntries.Contains(srcindex))
             throw new IndexOutOfRangeException();
 
-        if (Stride > dstArray.Stride)
-            throw new ArgumentException();
+        if (Stride != dstArray.Stride)
+            throw new ArgumentException("Destination array must have the same stride");
         
         Array.Copy(_backing, (int)(srcindex) * (int)Stride,
             dstArray._backing, (int)(dstindex) * (int)dstArray.Stride, (int)Stride);
